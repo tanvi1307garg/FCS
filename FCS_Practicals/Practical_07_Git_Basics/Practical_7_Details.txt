@@ -1,0 +1,54 @@
+Fundamentals of Computer Science (26CSE0107)
+Chitkara University, Punjab
+Name: Tanvi | Roll No: 2610990006 | Sem/Batch: 1st, 2026
+Submitted To: Dr. Sunil Gupta, Associate Professor
+==========================================================================
+
+PRACTICAL 7
+To understand the basic concepts of version control and perform fundamental Git
+operations such as repository creation, staging, committing, and viewing commit
+history.
+
+Objective:
+Introduce Distributed Version Control Systems (DVCS) using Git: initialise
+repositories, manage files across working directory, staging area and local
+repository, and inspect history.
+
+Learning Outcomes:
+ - Distinguish local, staged and committed states.
+ - Install and configure Git (Linux/macOS/Windows).
+ - Initialise a repository (git init) and check status (git status).
+ - Stage and commit with git add / git commit and meaningful messages.
+ - Inspect history using git log (--oneline, --stat, --graph).
+
+Installation:
+ Ubuntu/Debian: sudo apt update && sudo apt install git -y
+ Fedora/RHEL:   sudo dnf install git -y
+ macOS:         brew install git
+ Windows:       installer from git-scm.com (keep Git Bash and PATH defaults)
+
+One-time configuration:
+ git config --global user.name "Your Name"
+ git config --global user.email "your.email@example.com"
+ git config --global init.defaultBranch main
+ git config --list
+
+Procedure:
+ 1. mkdir ~/git_demo ; cd ~/git_demo ; git init
+ 2. Create README.md and app.js ; git status (untracked files)
+ 3. git add README.md ; git add . ; git status (changes to be committed)
+ 4. git commit -m "Initial commit: Add README.md and app.js"
+ 5. Modify README.md ; git diff ; git add ; git commit -m "docs: Update README with lab summary"
+ 6. git log ; git log --oneline ; git log --stat
+
+Command guide:
+ git init            create empty repository
+ git status          working directory / staging area state
+ git add <file>      stage a file
+ git add .           stage all changes
+ git commit -m "m"   save staged changes
+ git diff            line-by-line differences
+ git log [--oneline] commit history
+
+FILES IN THIS FOLDER:
+ git_basics.sh, Practical_7_Details.txt

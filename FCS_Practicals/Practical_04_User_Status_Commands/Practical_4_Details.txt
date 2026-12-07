@@ -1,0 +1,44 @@
+Fundamentals of Computer Science (26CSE0107)
+Chitkara University, Punjab
+Name: Tanvi | Roll No: 2610990006 | Sem/Batch: 1st, 2026
+Submitted To: Dr. Sunil Gupta, Associate Professor
+==========================================================================
+
+PRACTICAL 4
+Execute the basic and user status commands: su, sudo, man, help, history, who,
+whoami, id, uname, uptime, free, tty, cal, date, hostname, reboot, clear and
+their options
+
+Objective:
+Introduce Linux system administration basics: user session management,
+privilege escalation, system health monitoring and terminal control.
+
+Learning Outcomes:
+ - Verify user context, IDs, groups and sessions (whoami, id, who, tty).
+ - Switch/elevate privileges securely (su, sudo).
+ - Monitor system status (uname, uptime, free, hostname, date, cal).
+ - Retrieve documentation and command history (man, help, history).
+ - Manage the terminal and restarts (clear, reboot).
+
+Command summary:
+ whoami    effective username
+ id        -u UID | -g GID | -G all groups | -n names (e.g. id -un)
+ who       -H heading | -b last boot | -a all details
+ tty       terminal file name; -s silent
+ su        - / -l login shell | -c run one command        (e.g. su - developer)
+ sudo      -u user | -i root login shell | -l list privileges | -v refresh | -k reset
+ uname     -a all | -s kernel name | -r release | -m architecture
+ uptime    -p pretty | -s since
+ free      -h human | -m MB | -g GB | -s <sec> repeat
+ hostname  -i address | -I all addresses | -f FQDN
+ date      -u UTC | +"%Y-%m-%d %H:%M:%S" format | -s set (root)
+ cal       -3 three months | -y year | -j Julian
+ man       -k keyword search (apropos) | -f short summary (whatis)
+ help      -d short description | -m pseudo-manpage (Bash built-ins)
+ history   N last N | -c clear | -d offset delete
+ clear     -x keep scrollback
+ reboot    -f force | -p power off
+
+FILES IN THIS FOLDER:
+ user_status_commands.sh   - runs the commands (su/reboot are commented: run manually)
+ Practical_4_Details.txt   - this file

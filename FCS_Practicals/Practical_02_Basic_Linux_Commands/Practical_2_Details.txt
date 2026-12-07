@@ -1,0 +1,45 @@
+Fundamentals of Computer Science (26CSE0107)
+Chitkara University, Punjab
+Name: Tanvi | Roll No: 2610990006 | Sem/Batch: 1st, 2026
+Submitted To: Dr. Sunil Gupta, Associate Professor
+==========================================================================
+
+PRACTICAL 2
+Basic Commands of Linux OS: Navigation (ls, cd), File manipulation (cp, mv, rm),
+and Viewing (cat, less), whereis, whatis and their options
+
+Objective:
+Build command-line fluency: navigate the filesystem hierarchy, perform file
+management operations safely, inspect textual data, and find command
+locations and documentation.
+
+Learning Outcomes:
+ - Navigate the directory tree using absolute/relative paths with cd and ls.
+ - Copy, move, rename and remove files using cp, mv and rm.
+ - Inspect text files with cat (whole file) and less (paginated).
+ - Locate binaries/source/docs using whereis and whatis.
+ - Use options -l, -a, -r, -i, -f to control execution and avoid data loss.
+
+Procedure:
+ 1. Setup:    pwd ; mkdir -p ~/linux_lab/docs ; cd ~/linux_lab
+ 2. Files:    echo/>> to create sample.txt ; cp -v sample.txt docs/sample_backup.txt ;
+              mv -v sample.txt primary.txt
+ 3. Viewing:  cat -n primary.txt ; less /etc/passwd   (q to quit)
+ 4. Querying: whereis ls ; whatis cat ; whatis less
+ 5. Cleanup:  cd ~ ; rm -r -i ~/linux_lab
+
+Command Reference:
+ ls     -l long format | -a hidden files | -h human-readable | -R recursive | -t sort by time
+ cd     ~ home | .. parent | - previous | / root
+ cp     -r recursive | -i interactive | -v verbose | -u update only
+ mv     -i prompt | -f force | -v verbose | -n no overwrite
+ rm     -r recursive | -f force | -i prompt | -d empty dirs
+        WARNING: rm -rf deletes permanently (no trash).
+ cat    -n number lines | -b number non-empty | -E show $ at line end | -s squeeze blanks
+ less   -N line numbers | /pattern search | G end | g start | q quit
+ whereis -b binaries | -m manual | -s source
+ whatis  -w wildcard | -r regex
+
+FILES IN THIS FOLDER:
+ basic_linux_commands.sh   - all commands of the procedure in order
+ Practical_2_Details.txt   - this file

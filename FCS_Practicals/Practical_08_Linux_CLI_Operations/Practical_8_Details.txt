@@ -1,0 +1,36 @@
+Fundamentals of Computer Science (26CSE0107)
+Chitkara University, Punjab
+Name: Tanvi | Roll No: 2610990006 | Sem/Batch: 1st, 2026
+Submitted To: Dr. Sunil Gupta, Associate Professor
+==========================================================================
+
+PRACTICAL 8
+To learn and execute basic Linux command-line operations for file management,
+directory navigation, file viewing, and obtaining command help through the
+terminal.
+
+Objective:
+Foundational CLI skills: navigating the filesystem, managing files and
+directories, inspecting text data and using built-in documentation.
+
+Learning Outcomes:
+ - Navigate with pwd, cd and ls using absolute/relative paths.
+ - Create (touch, mkdir), copy (cp), move/rename (mv), remove (rm, rmdir).
+ - View files with cat, less, head and tail.
+ - Get help with man, whatis, info and --help.
+
+Procedure:
+ 1. Navigation: pwd ; ls ; ls -l ; ls -la ; cd /tmp ; pwd ; cd ~
+ 2. Creation:   mkdir -p ~/cli_lab/notes ~/cli_lab/data ; touch day1.txt day2.txt dataset1.csv ; ls -R
+ 3. Manipulate: echo > files ; cp day1 -> backup ; mv backup into data/ ; mv day2 -> day2_archived
+ 4. Viewing:    cat ; cat -n ; less /etc/services ; head -n 5 /etc/passwd ; tail -n 5 /etc/passwd
+ 5. Help:       whatis cp ; whatis ls ; cp --help ; man mkdir ; man -k "directory"
+ 6. Cleanup:    rm -i files ; rmdir data ; rm -r -i ~/cli_lab
+
+Quick reference:
+ pwd | ls (-l -a -h) | cd (~ .. -) | mkdir (-p -v) | touch | cp (-r -i) |
+ mv (-i -v) | rm (-r -f -i) | cat (-n) | less (-N, / search, q) |
+ head/tail (-n <count>) | man (section numbers) | whatis | --help
+
+FILES IN THIS FOLDER:
+ cli_operations.sh, Practical_8_Details.txt

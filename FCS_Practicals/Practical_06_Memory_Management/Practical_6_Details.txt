@@ -1,0 +1,50 @@
+Fundamentals of Computer Science (26CSE0107)
+Chitkara University, Punjab
+Name: Tanvi | Roll No: 2610990006 | Sem/Batch: 1st, 2026
+Submitted To: Dr. Sunil Gupta, Associate Professor
+==========================================================================
+
+PRACTICAL 6
+Implement Linux memory management commands: Overview, free, vmstat, Memory
+Allocation System Calls (malloc, sbrk). Analyse how memory is allocated and
+utilised by running processes.
+
+Objective:
+Understand Linux virtual memory architecture, system-wide memory telemetry
+(free, vmstat), user-space allocation (malloc) and low-level system calls
+(brk, sbrk, mmap).
+
+Learning Outcomes:
+ - Interpret total/used/free/shared/buff-cache/available from free and vmstat.
+ - Differentiate VIRT, RSS and SHR.
+ - Explain how malloc() uses brk()/sbrk() for small blocks and mmap() for large ones.
+ - Inspect address spaces with /proc/[pid]/maps and pmap.
+
+Theory:
+ - Pages & page tables: memory is split into fixed pages (typically 4 KB);
+   the MMU maps virtual addresses to physical frames.
+ - Lazy allocation (demand paging): physical RAM is assigned only when a page
+   is first touched (minor page fault).
+ - Page cache & buffers: unused RAM caches disk blocks and is reclaimed on demand.
+ - brk/sbrk move the program break (heap end); malloc uses them for small
+   allocations (< ~128 KB). mmap(MAP_ANONYMOUS|MAP_PRIVATE) is used for large
+   allocations (>= 128 KB) and returned to the OS immediately on free().
+
+Commands:
+ free -h | -m | -s <sec> | -t
+ vmstat [interval] [count]   e.g. vmstat 1 5
+   Columns: r b | swpd free buff cache | si so | bi bo | in cs | us sy id wa
+
+Programs:
+ 1. sbrk_demo.c             - prints the program break, grows heap by 128 KB with
+                              sbrk(), then restores it.
+ 2. malloc_threshold_demo.c - sets M_MMAP_THRESHOLD=128 KB; 10 KB goes to heap
+                              (brk), 500 KB goes to mmap. Trace with:
+                              strace -e trace=brk,mmap,munmap ./malloc_threshold_demo
+ 3. virt_vs_rss_demo.c      - mallocs 100 MB (virtual), then memset() touches it
+                              (resident). Observe with pmap -x <PID> and
+                              /proc/<PID>/status (VmSize vs VmRSS).
+
+FILES IN THIS FOLDER:
+ sbrk_demo.c, malloc_threshold_demo.c, virt_vs_rss_demo.c,
+ memory_commands.sh, Practical_6_Details.txt

@@ -1,0 +1,49 @@
+Fundamentals of Computer Science (26CSE0107)
+Chitkara University, Punjab
+Name: Tanvi | Roll No: 2610990006 | Sem/Batch: 1st, 2026
+Submitted To: Dr. Sunil Gupta, Associate Professor
+==========================================================================
+
+PRACTICAL 9
+To create and manage a GitHub repository and synchronise local and remote
+repositories using basic Git commands.
+
+Objective:
+Remote version control with Git and GitHub: link a local repository to a
+remote host, publish commits, clone repositories and synchronise changes.
+
+Learning Outcomes:
+ - Create a remote repository on GitHub through the web interface.
+ - Link a local repo with git remote add.
+ - Publish commits with git push (-u sets upstream).
+ - Clone with git clone.
+ - Synchronise with git fetch and git pull.
+ - Inspect remotes with git remote -v.
+
+Prerequisites:
+ 1. Git installed.  2. A GitHub account.
+ 3. Authentication: SSH key or Personal Access Token (PAT) for HTTPS push.
+
+Procedure:
+ 1. GitHub: + -> New repository -> name 'github-sync-demo' -> Public/Private ->
+    leave README/.gitignore/license UNCHECKED -> Create -> copy the URL.
+ 2. Local: mkdir ~/github-sync-demo ; git init ; create README.md and index.js ;
+    git add . ; git commit -m "feat: Initial project setup" ; git branch -M main ;
+    git remote add origin <URL> ; git remote -v
+ 3. Push:  git push -u origin main   (PAT is the password over HTTPS)
+ 4. Clone: git clone <URL> cloned_project ; git log --oneline
+ 5. Change in clone: edit README.md ; git add ; git commit ; git push
+ 6. Sync original: git pull origin main ; cat README.md ; git log --oneline
+
+Command guide:
+ git remote add <name> <url>   bind a remote alias (usually origin)
+ git remote -v                 list remotes with fetch/push URLs
+ git push -u <remote> <branch> upload commits (-u on first push)
+ git clone <url> [dir]         copy a remote repo, adds origin
+ git fetch <remote>            download updates without merging
+ git pull <remote> <branch>    fetch + merge
+
+NOTE: Replace YOUR_USERNAME in github_sync.sh with your GitHub username.
+
+FILES IN THIS FOLDER:
+ github_sync.sh, Practical_9_Details.txt

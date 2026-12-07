@@ -1,0 +1,107 @@
+Fundamentals of Computer Science (26CSE0107)
+Chitkara University, Punjab
+Name: Tanvi | Roll No: 2610990006 | Sem/Batch: 1st, 2026
+Submitted To: Dr. Sunil Gupta, Associate Professor
+==========================================================================
+
+PRACTICAL 1
+a) Installation: Configuration & Customisations of Linux
+b) Introduction to GCC compiler: Basics of GCC, Compilation of program, Execution of program
+c) Time stamping, Automating the execution using makefile
+
+---------------------------------------------------------------------------
+PART (a): LINUX INSTALLATION, CONFIGURATION & CUSTOMISATION
+---------------------------------------------------------------------------
+Objective:
+Install and configure a Linux distribution (Ubuntu) on an Oracle VirtualBox
+virtual machine by following step-by-step procedures.
+
+Learning Outcomes:
+1. Prepare the environment: download VirtualBox and a Linux ISO (e.g. Ubuntu).
+2. Configure the VM: allocate RAM, CPU cores and virtual disk size.
+3. Execute the OS installation: boot from ISO, complete the setup wizard,
+   configure initial user credentials.
+4. Verify functionality: launch the VM, verify settings, enable VirtualBox
+   Guest Additions (screen scaling, clipboard integration).
+
+Theory:
+Linux is a Unix-like, open-source kernel developed by Linus Torvalds in 1991,
+distributed under the GNU GPL. It is used in servers, desktops, embedded
+systems, mobile devices and supercomputers.
+
+Procedure:
+ 1. Download and install VirtualBox from https://www.virtualbox.org/
+ 2. Download the ISO of a Linux distribution (Ubuntu, Fedora, Debian, ...).
+ 3. Click "New" in VirtualBox; select type Linux and the matching version.
+ 4. Allocate RAM (enough for the guest, leaving enough for the host).
+ 5. Select "Create a virtual hard disk now" -> Create.
+ 6. Choose disk type "VDI (VirtualBox Disk Image)".
+ 7. Choose "Dynamically allocated" or "Fixed size".
+ 8. Choose disk location and size -> Create.
+ 9. Open Settings: System (boot order, EFI, IO APIC), Display (video memory,
+    3D acceleration), Storage (attach the Linux ISO to the optical drive).
+10. Start the VM, follow the installer (language, keyboard, timezone,
+    partitioning). After install, eject the ISO and restart.
+
+---------------------------------------------------------------------------
+PART (b): GCC COMPILER
+---------------------------------------------------------------------------
+Objective:
+Understand the GNU Compiler Collection toolchain - how human-readable C/C++
+source code is translated into machine binaries - and gain command-line
+proficiency for system-level programming and debugging.
+
+Learning Outcomes:
+ - Explain the modular structure of GCC (Frontend, Middle-end, Backend).
+ - Identify the four stages of compilation: Preprocessing, Compilation,
+   Assembly and Linking.
+ - Use GCC flags: -E, -S, -c, -o, -Wall.
+ - Inspect intermediate files (.i, .s, .o).
+ - Run binaries and check process exit codes.
+
+Installation:
+   gcc --version
+   sudo apt update
+   sudo apt install build-essential
+   gcc --version
+
+Program: hello.c  (prints "Hello")
+Compile/Run:  gcc -Wall hello.c -o hello  &&  ./hello
+
+---------------------------------------------------------------------------
+PART (c): AUTOMATING EXECUTION USING A MAKEFILE
+---------------------------------------------------------------------------
+A multi-file C project (main.c, add.c, sub.c, mul.c, calc.h) is built using a
+Makefile. make rebuilds only the files whose timestamps show they changed.
+
+Makefile rules:
+   test.exe : main.o add.o sub.o mul.o   -> links the objects
+   main.o / add.o / sub.o / mul.o        -> compile each source (depends on calc.h)
+   clean                                 -> removes *.o and *.exe
+
+Run:  make        (build)
+      ./test.exe  (execute)
+      make clean  (remove build files)
+
+Expected Output:
+   Welcome to main
+   sum is 7
+   sub is 1
+   mul is 6
+
+---------------------------------------------------------------------------
+FILES IN THIS FOLDER
+---------------------------------------------------------------------------
+ 1a_linux_install_config.sh   Post-install configuration/customisation commands
+ 1b_hello.c                   Hello program for GCC
+ 1b_gcc_commands.sh           The 4 compilation stages (-E, -S, -c, link) + run
+ 1c_makefile_project/         main.c, add.c, sub.c, mul.c, calc.h, Makefile
+
+NOTE ON CORRECTIONS: The original lab text contained typographic (curly)
+quotes, a 'void main' signature, 'gcc - o' with a stray dash, and printed the
+variable b instead of c for the multiplication. These were corrected so the
+code compiles and prints the expected output.
+
+Result:
+Linux was installed/configured on VirtualBox, C programs were compiled and
+executed with GCC, and the build was automated using a Makefile.

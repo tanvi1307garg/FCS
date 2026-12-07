@@ -1,0 +1,43 @@
+Fundamentals of Computer Science (26CSE0107)
+Chitkara University, Punjab
+Name: Tanvi | Roll No: 2610990006 | Sem/Batch: 1st, 2026
+Submitted To: Dr. Sunil Gupta, Associate Professor
+==========================================================================
+
+PRACTICAL 5
+Write programs to create and manage processes using system calls such as
+fork(), exec(), and wait(). Study parent-child relationships and process
+lifecycle behaviour in Linux.
+
+Objective:
+Hands-on POSIX process management: process creation, memory-space duplication,
+executable image replacement, parent-child synchronisation and lifecycle states.
+
+Learning Outcomes:
+ - Create child processes with fork() and branch on its return value.
+ - Replace a process image with the exec() family (execlp).
+ - Synchronise with wait()/waitpid() and read the child's exit status.
+ - Analyse PID/PPID and hierarchy using ps and pstree.
+
+Programs:
+ 1. fork_demo.c  - fork() returns <0 on error, 0 in the child, child PID in the
+                   parent. Prints PID and PPID for each.
+ 2. exec_demo.c  - child calls execlp("ls","ls","-l",NULL) to replace its image
+                   with 'ls -l'. Code after execlp runs only if it fails.
+ 3. wait_demo.c  - child sleeps 2 s and exits with code 42; the parent blocks in
+                   wait() and prints the code using WIFEXITED/WEXITSTATUS.
+
+Compile and run:
+   gcc -Wall fork_demo.c -o fork_demo && ./fork_demo
+   gcc -Wall exec_demo.c -o exec_demo && ./exec_demo
+   gcc -Wall wait_demo.c -o wait_demo && ./wait_demo
+   (or:  bash run_all.sh)
+
+Sample output (wait_demo):
+   [PARENT] Waiting for child (PID: N) to complete...
+   [CHILD] Working... sleeping for 2 seconds.
+   [CHILD] Exiting with status code 42.
+   [PARENT] Child PID N finished normally with exit code: 42
+
+FILES IN THIS FOLDER:
+ fork_demo.c, exec_demo.c, wait_demo.c, run_all.sh, Practical_5_Details.txt

@@ -1,0 +1,48 @@
+Fundamentals of Computer Science (26CSE0107)
+Chitkara University, Punjab
+Name: Tanvi | Roll No: 2610990006 | Sem/Batch: 1st, 2026
+Submitted To: Dr. Sunil Gupta, Associate Professor
+==========================================================================
+
+PRACTICAL 10
+Aim: To understand the basic concepts of cloud computing service models - IaaS,
+PaaS and SaaS - and perform a simple cloud-based practical activity.
+
+THEORY
+ 1. IaaS - Infrastructure as a Service
+    Provides VMs, storage, networks and operating systems over the Internet.
+    Examples: Google Compute Engine, Amazon EC2.
+    Meaning: rent a computer/server from the cloud.
+ 2. PaaS - Platform as a Service
+    A ready-to-use platform for developing and deploying applications; the
+    provider manages servers, OS and infrastructure.
+    Examples: Google App Engine, Microsoft Azure App Service.
+    Meaning: develop and run applications without managing the server.
+ 3. SaaS - Software as a Service
+    Complete applications used over the Internet with no installation.
+    Examples: Gmail, Google Docs, Microsoft 365.
+    Meaning: use software online.
+
+ Model | Meaning                              | Example
+ IaaS  | Provides infrastructure              | Google Compute Engine
+ PaaS  | Provides a platform to develop apps  | Google App Engine
+ SaaS  | Provides ready-to-use software       | Google Docs
+
+PROCEDURE
+ Part A - IaaS: Google Cloud Console -> Compute Engine -> VM Instances ->
+   Create Instance (name cloud-lab, Ubuntu Linux, small machine) -> Create ->
+   click SSH. Run: pwd ; ls ; mkdir cloudlab ; cd cloudlab ;
+   echo "Hello Cloud" > test.txt ; cat test.txt
+   Observation: VM created and accessed through the cloud (demonstrates IaaS).
+ Part B - PaaS: Open Google App Engine; applications can be developed and
+   deployed without managing physical servers (demonstrates PaaS).
+ Part C - SaaS: Open Google Docs, create a document, type lines, save and
+   share it. No server/OS management is needed (demonstrates SaaS).
+
+RESULT
+ IaaS, PaaS and SaaS were studied. IaaS was demonstrated practically by
+ creating a cloud VM; PaaS and SaaS were understood through cloud platforms
+ and online software services.
+
+FILES IN THIS FOLDER:
+ iaas_vm_commands.sh, Practical_10_Details.txt

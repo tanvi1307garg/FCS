@@ -1,0 +1,56 @@
+Fundamentals of Computer Science (26CSE0107)
+Chitkara University, Punjab
+Name: Tanvi | Roll No: 2610990006 | Sem/Batch: 1st, 2026
+Submitted To: Dr. Sunil Gupta, Associate Professor
+==========================================================================
+
+PRACTICAL 11
+Aim: To create and configure a cloud-based virtual machine and perform basic
+Linux operations on the virtual machine.
+
+THEORY
+ A Virtual Machine (VM) is a software-based computer running on a physical
+ computer or cloud infrastructure. A cloud-based VM is hosted on a cloud
+ platform and accessed over the Internet. Here, an Ubuntu Linux VM is created
+ using Google Cloud Compute Engine.
+
+PROCEDURE
+ Step 1: Open Google Cloud Console and sign in with the authorised account.
+ Step 2: Navigation Menu -> Compute Engine -> VM Instances -> Create Instance.
+ Step 3: Configure:
+         VM Name: cloud-lab-vm | OS: Ubuntu Linux | Machine type: small/basic |
+         Boot disk: Ubuntu | Network: Default -> Create.
+ Step 4: Click SSH next to cloud-lab-vm; a Linux terminal opens in the browser.
+
+BASIC LINUX OPERATIONS
+  1. pwd                                   current working directory
+  2. ls                                    list files and folders
+  3. mkdir cloudlab                        create directory
+  4. cd cloudlab                           enter directory
+  5. echo "Cloud Computing Lab" > test.txt create file
+  6. cat test.txt                          show file (Cloud Computing Lab)
+  7. whoami                                current user
+  8. free -h                               memory usage
+  9. df -h                                 disk space
+ 10. uname -a                              OS and kernel information
+
+OBSERVATION TABLE (fill in from your VM)
+ S.No | Operation          | Command          | Result
+  1   | Current directory  | pwd              | ________
+  2   | List files         | ls               | ________
+  3   | Create directory   | mkdir cloudlab   | ________
+  4   | Change directory   | cd cloudlab      | ________
+  5   | Create file        | echo ...         | ________
+  6   | Display file       | cat test.txt     | ________
+  7   | Current user       | whoami           | ________
+  8   | Memory             | free -h          | ________
+  9   | Disk space         | df -h            | ________
+ 10   | Linux information  | uname -a         | ________
+
+RESULT
+ A cloud-based Ubuntu Linux VM was created and configured, and basic Linux
+ operations (directories, files, memory, disk, system information) were
+ performed successfully.
+
+FILES IN THIS FOLDER:
+ cloud_vm_operations.sh, Practical_11_Details.txt

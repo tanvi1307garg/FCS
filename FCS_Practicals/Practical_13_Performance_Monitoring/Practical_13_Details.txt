@@ -1,0 +1,47 @@
+Fundamentals of Computer Science (26CSE0107)
+Chitkara University, Punjab
+Name: Tanvi | Roll No: 2610990006 | Sem/Batch: 1st, 2026
+Submitted To: Dr. Sunil Gupta, Associate Professor
+==========================================================================
+
+PRACTICAL 13
+Aim: To analyse computer system performance by monitoring CPU utilisation,
+memory usage, disk activity and running processes using Linux monitoring
+commands such as top, htop, vmstat, iostat and free.
+
+REQUIREMENTS
+ Computer or Ubuntu VM | Ubuntu/Linux OS | Terminal
+
+THEORY
+ top     running processes and CPU/memory usage
+ htop    interactive view of processes and system resources
+ vmstat  CPU, memory, process and system activity
+ iostat  CPU and disk I/O statistics
+ free    memory and swap usage
+
+PROCEDURE
+ Step 1: Open the terminal.
+ Step 2: top  - shows CPU, memory, running processes, PID, per-process CPU and
+         memory use. Quit with q.
+ Step 3: htop - if missing: sudo apt update ; sudo apt install htop.
+         Interactive display of CPU, memory, processes, PIDs. Exit with F10.
+ Step 4: vmstat ; vmstat 2 (every 2 s, Ctrl+C to stop). Observe processes,
+         memory, swap, CPU and system activity.
+ Step 5: iostat - if missing: sudo apt install sysstat. iostat 2 for
+         continuous monitoring. Observe CPU utilisation and disk read/write.
+ Step 6: free -h - total, used, free, available memory and swap.
+
+OBSERVATION TABLE (fill in from your system)
+ S.No | Command  | Parameter Monitored   | Observation
+  1   | top      | CPU & processes       | ________
+  2   | htop     | CPU, memory, processes| ________
+  3   | vmstat   | CPU & memory          | ________
+  4   | iostat   | Disk activity         | ________
+  5   | free -h  | Memory & swap         | ________
+
+RESULT
+ System performance was analysed by monitoring CPU utilisation, memory usage,
+ disk activity and running processes with top, htop, vmstat, iostat and free.
+
+FILES IN THIS FOLDER:
+ performance_monitoring.sh, Practical_13_Details.txt

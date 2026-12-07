@@ -1,0 +1,29 @@
+#include <stdio.h>   // printf(), getchar(), perror()
+#include <stdlib.h>  // malloc(), free(), size_t
+#include <string.h>  // memset()
+#include <unistd.h>  // getpid()
+
+int main() {
+    printf("Process PID: %d\n", getpid());
+    printf("Press ENTER to allocate virtual memory...");
+    getchar();
+
+    size_t size = 100 * 1024 * 1024; // 100 MB
+    char *buffer = (char *)malloc(size);
+    if (buffer == NULL) {
+        perror("Memory allocation failed");
+        return 1;
+    }
+    printf("[MALLOC COMPLETE] Allocated 100MB Virtual Memory.\n");
+
+    printf("Press ENTER to touch physical memory (trigger page faults)...");
+    getchar();
+    // Write data to trigger physical page allocation (demand paging)
+    memset(buffer, 'A', size);
+    printf("[TOUCH COMPLETE] Written to 100MB Physical Memory.\n");
+
+    printf("Press ENTER to exit...");
+    getchar();
+    free(buffer);
+    return 0;
+}

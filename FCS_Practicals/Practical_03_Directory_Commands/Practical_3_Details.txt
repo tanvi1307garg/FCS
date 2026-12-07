@@ -1,0 +1,36 @@
+Fundamentals of Computer Science (26CSE0107)
+Chitkara University, Punjab
+Name: Tanvi | Roll No: 2610990006 | Sem/Batch: 1st, 2026
+Submitted To: Dr. Sunil Gupta, Associate Professor
+==========================================================================
+
+PRACTICAL 3
+Execute Directory-oriented commands: cd, pwd, mkdir, rmdir and their options
+
+Objective:
+Navigate and manage the Linux filesystem hierarchy with directory utilities:
+structure creation, absolute/relative traversal, symbolic-link path handling
+and safe directory cleanup.
+
+Learning Outcomes:
+ - Identify the working directory with pwd (logical and physical modes).
+ - Navigate with cd shortcuts and path arguments.
+ - Build nested directory structures and set permissions with mkdir.
+ - Remove empty single/nested directory trees safely with rmdir.
+ - Apply options -p, -m, -v, -L, -P.
+
+Commands:
+ pwd [-L|-P]   -L logical path incl. symlinks (default) | -P physical path
+               Example: cd link_dir ; pwd -L -> /home/user/link_dir ;
+                        pwd -P -> /var/www/html
+ cd            cd / cd ~ home | cd .. parent | cd - previous ($OLDPWD) | cd / root |
+               -P use physical paths
+ mkdir         -p create parents | -m set mode | -v verbose
+               Example: mkdir -pm 755 app/build/logs/2026
+ rmdir         -p remove directory and empty parents | -v verbose |
+               --ignore-fail-on-non-empty
+               Example: rmdir -pv grandparent/parent/nested
+
+FILES IN THIS FOLDER:
+ directory_commands.sh     - demonstrates every command and option above
+ Practical_3_Details.txt   - this file

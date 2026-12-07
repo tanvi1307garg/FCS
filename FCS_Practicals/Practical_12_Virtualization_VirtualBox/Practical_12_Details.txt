@@ -1,0 +1,45 @@
+Fundamentals of Computer Science (26CSE0107)
+Chitkara University, Punjab
+Name: Tanvi | Roll No: 2610990006 | Sem/Batch: 1st, 2026
+Submitted To: Dr. Sunil Gupta, Associate Professor
+==========================================================================
+
+PRACTICAL 12
+Aim: To understand the concept of virtualization by creating and using a
+virtual machine in a virtualization environment.
+
+REQUIREMENTS
+ Computer/laptop | Oracle VirtualBox | Ubuntu Linux ISO |
+ Minimum 4 GB RAM recommended | Internet connection
+
+THEORY
+ Virtualization lets one physical computer create and run multiple Virtual
+ Machines, each with its own OS, CPU allocation, RAM, storage and network.
+ Concept:  Physical Computer -> VirtualBox -> Virtual Machine -> Ubuntu Linux
+
+PROCEDURE
+ Part A - Create the VM
+  Step 1: Install Oracle VirtualBox and open it.
+  Step 2: New -> Name 'Ubuntu-Lab' -> Type Linux -> Version Ubuntu (64-bit).
+  Step 3: Memory: 2048 MB (2 GB).
+  Step 4: Create a virtual hard disk now -> VDI -> Dynamically allocated ->
+          20 GB -> Create.
+  Step 5: Start the VM, select the Ubuntu ISO, follow the installer, create a
+          username/password and complete the installation.
+ Part B - Use the VM (terminal commands)
+  1. pwd   2. ls   3. mkdir lab   4. cd lab
+  5. echo "Virtualization Lab" > test.txt
+  6. cat test.txt      -> Virtualization Lab
+  7. uname -a          8. free -h
+
+OBSERVATION
+ Virtualization software: Oracle VirtualBox | VM name: Ubuntu-Lab |
+ Guest OS: Ubuntu Linux | RAM: 2 GB | Virtual disk: 20 GB |
+ Directory: lab | File: test.txt | Content: Virtualization Lab
+
+RESULT
+ A VM named Ubuntu-Lab was created in VirtualBox, Ubuntu was installed and
+ basic Linux operations were performed - virtualization was demonstrated.
+
+FILES IN THIS FOLDER:
+ virtualbox_vm_operations.sh, Practical_12_Details.txt
